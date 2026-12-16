@@ -67,5 +67,18 @@
 
 ---
 
+## 6. Teardown
+- Stop and remove the running containers:
+  ```sh
+  docker stop orderservice postgres18-db
+  docker rm orderservice postgres18-db
+  ```
+- Remove the Docker network:
+  ```sh
+  docker network rm orderservice-net
+  ```
+
+---
+
 - **Web Frontend**: `http://localhost:3000`
 - **Swagger / OpenAPI Documentation**: `http://localhost:3000/openapi/index.html`
