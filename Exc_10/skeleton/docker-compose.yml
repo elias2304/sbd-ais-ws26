@@ -1,1 +1,43 @@
-# todo
+services:
+  postgres18-db:
+    image: postgres:18
+    container_name: postgres18-db
+    restart: unless-stopped
+    ports:
+      - "5555:5555"
+    environment:
+      POSTGRES_USER: docker
+      POSTGRES_PASSWORD: docker
+      POSTGRES_DB: order
+    volumes:
+      - pgdata_18:/var/lib/postgresql/18/docker
+    networks:
+      - orderservice-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U docker -d order"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  ordersystem:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: ordersystem
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    depends_on:
+      postgres18-db:
+        condition: service_healthy
+    networks:
+      - orderservice-net
+
+
+volumes:
+  pgdata_18:
+    name: pgdata_18
+
+networks:
+  orderservice-net:
+    name: orderservice-net
