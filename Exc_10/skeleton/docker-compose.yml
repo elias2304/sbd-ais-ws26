@@ -9,8 +9,9 @@ services:
       POSTGRES_USER: docker
       POSTGRES_PASSWORD: docker
       POSTGRES_DB: order
+      PGPORT: 5555
     volumes:
-      - pgdata_18:/var/lib/postgresql/18/docker
+      - pgdata_18:/var/lib/postgresql
     networks:
       - orderservice-net
     healthcheck:
@@ -32,7 +33,12 @@ services:
         condition: service_healthy
     networks:
       - orderservice-net
-
+    environment:
+      POSTGRES_DB: order
+      POSTGRES_USER: docker
+      POSTGRES_PASSWORD: docker
+      PGPORT: 5555
+      DB_HOST: postgres18-db
 
 volumes:
   pgdata_18:

@@ -4,7 +4,7 @@ We are going to put the PostgreSQL and orderservice containers
 from the Dockerfile exercise (Exc_4) into one docker compose file.
 
 ## Todo
-- [ ] Create a docker compose file with two services: PostgreSQL (`postgres:18`) and `ordersystem`
+- [x] Create a docker compose file with two services: PostgreSQL (`postgres:18`) and `ordersystem`
     - Share a network between DB and our application
     - Publish the correct ports to the host (`3000` for the application, `5555` for the DB)
     - Add a named volume to make the PostgreSQL data persistent
